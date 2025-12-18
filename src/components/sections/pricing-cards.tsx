@@ -2,7 +2,11 @@ import React from 'react';
 import { Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-const PricingCards = () => {
+interface PricingCardsProps {
+  billingCycle: "monthly" | "annually";
+}
+
+const PricingCards: React.FC<PricingCardsProps> = ({ billingCycle }) => {
   const freeFeatures = [
     "Up to 50 bookmarks",
     "Basic Search",
@@ -91,9 +95,12 @@ const PricingCards = () => {
               <h3 className="text-[32px] font-semibold font-display text-black leading-[1.3]">
                 Pro Plan
               </h3>
-              <div className="text-[48px] font-bold font-display text-black leading-[1.2]">
-                $69<span className="text-[20px] font-normal text-[#666666]">/year</span>
-              </div>
+                <div className="text-[48px] font-bold font-display text-black leading-[1.2]">
+                  ${billingCycle === "monthly" ? "8" : "69"}
+                  <span className="text-[20px] font-normal text-[#666666]">
+                    /{billingCycle === "monthly" ? "month" : "year"}
+                  </span>
+                </div>
             </div>
             <a
               href="https://app.marqly.com"

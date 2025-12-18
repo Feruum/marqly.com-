@@ -9,8 +9,12 @@ import { Sparkles } from "lucide-react";
  * Clones the pricing hero section with the "Pricing Plan" badge,
  * main headline, and billing toggle.
  */
-const PricingHero: React.FC = () => {
-  const [billingCycle, setBillingCycle] = useState<"monthly" | "annually">("annually");
+interface PricingHeroProps {
+  billingCycle: "monthly" | "annually";
+  setBillingCycle: (cycle: "monthly" | "annually") => void;
+}
+
+const PricingHero: React.FC<PricingHeroProps> = ({ billingCycle, setBillingCycle }) => {
 
   return (
     <section className="relative w-full pt-16 pb-12 overflow-hidden bg-white">
