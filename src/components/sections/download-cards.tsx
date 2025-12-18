@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import { motion } from 'framer-motion';
 
 const DownloadCards = () => {
   return (
@@ -8,7 +9,12 @@ const DownloadCards = () => {
         {/* Header Section */}
         <div className="flex flex-col items-center text-center mb-12">
           {/* Badge */}
-          <div className="inline-flex items-center bg-white border border-[#e5e5e5] rounded-full px-4 py-2 mb-6 gap-2">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center bg-white border border-[#e5e5e5] rounded-full px-4 py-2 mb-6 gap-2"
+          >
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M6 0L7.34708 4.65292L12 6L7.34708 7.34708L6 12L4.65292 7.34708L0 6L4.65292 4.65292L6 0Z" fill="#8C65F7" />
             </svg>
@@ -16,17 +22,30 @@ const DownloadCards = () => {
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M6 0L7.34708 4.65292L12 6L7.34708 7.34708L6 12L4.65292 7.34708L0 6L4.65292 4.65292L6 0Z" fill="#8C65F7" />
             </svg>
-          </div>
+          </motion.div>
           
-          <h2 className="text-[48px] font-bold text-black leading-[1.2] mb-4">
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="text-[48px] font-bold text-black leading-[1.2] mb-4"
+          >
             Access Marqly<br />on any device
-          </h2>
+          </motion.h2>
         </div>
 
         {/* Cards Grid */}
         <div className="grid md:grid-cols-2 gap-6 pb-20">
           {/* Website Card */}
-          <div className="bg-[#FFFFFF] border border-[#e5e5e5] rounded-[40px] pt-12 px-12 overflow-hidden flex flex-col justify-between shadow-sm">
+          <motion.div 
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            whileHover={{ y: -5 }}
+            className="bg-[#FFFFFF] border border-[#e5e5e5] rounded-[40px] pt-12 px-12 overflow-hidden flex flex-col justify-between shadow-sm"
+          >
             <div>
               <h3 className="text-[36px] font-bold text-black mb-2">Website</h3>
               <p className="text-[18px] text-[#666666] mb-8">Access it from any browser</p>
@@ -44,18 +63,31 @@ const DownloadCards = () => {
               </a>
             </div>
             
-            <div className="mt-12 -mb-2 relative h-[280px] w-full">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+              className="mt-12 -mb-2 relative h-[280px] w-full"
+            >
               <Image 
                 src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/yxAMM3uZZWqRi0LbDytp6RePVtE-6.png" 
                 alt="Marqly Desktop Interface" 
                 fill
                 className="object-contain object-bottom"
               />
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* Mobile App Card */}
-          <div className="bg-[#FFFFFF] border border-[#e5e5e5] rounded-[40px] pt-12 px-12 overflow-hidden flex flex-col justify-between shadow-sm">
+          <motion.div 
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            whileHover={{ y: -5 }}
+            className="bg-[#FFFFFF] border border-[#e5e5e5] rounded-[40px] pt-12 px-12 overflow-hidden flex flex-col justify-between shadow-sm"
+          >
             <div>
               <h3 className="text-[36px] font-bold text-black mb-2">Mobile App</h3>
               <p className="text-[18px] text-[#666666] mb-8">Available for iOS</p>
@@ -83,24 +115,36 @@ const DownloadCards = () => {
             </div>
             
             <div className="mt-12 flex items-end justify-center gap-4 relative h-[280px] w-full">
-              <div className="relative w-[180px] h-[320px] transform translate-y-8">
+              <motion.div 
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 32 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.3 }}
+                className="relative w-[180px] h-[320px]"
+              >
                 <Image 
                   src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/igCPRNh8kJjaXnkMiLC3Gpbko4-7.png" 
                   alt="Marqly App Mockup Android" 
                   fill
                   className="object-contain"
                 />
-              </div>
-              <div className="relative w-[200px] h-[340px] transform translate-y-4">
+              </motion.div>
+              <motion.div 
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 16 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.4 }}
+                className="relative w-[200px] h-[340px]"
+              >
                 <Image 
                   src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/zRXWPqMQq4Kz3PQOJzlCotFl304-8.png" 
                   alt="Marqly App Mockup iOS" 
                   fill
                   className="object-contain"
                 />
-              </div>
+              </motion.div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

@@ -1,49 +1,46 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 const Navigation = () => {
+  const pathname = usePathname();
+
+  const navLinks = [
+    { href: '/', label: 'Home' },
+    { href: '/pricing', label: 'Pricing' },
+    { href: '/extension', label: 'Extension' },
+    { href: '/help', label: 'Help' },
+    { href: '/blog', label: 'Blog' },
+  ];
+
   return (
     <header className="sticky top-0 z-50 w-full glass-nav">
       <div className="container mx-auto px-6 lg:px-10">
         <nav className="flex items-center justify-between h-[80px] w-full">
           {/* Left: Menu Items */}
           <div className="flex items-center gap-8 flex-1">
-            <a 
-              href="/" 
-              className="text-[14px] font-medium transition-colors bg-[#f5f5f5] px-4 py-2 rounded-full text-black"
-              aria-current="page"
-            >
-              Home
-            </a>
-            <a 
-              href="/pricing" 
-              className="text-[14px] font-medium text-[#666666] hover:text-black transition-colors"
-            >
-              Pricing
-            </a>
-            <a 
-              href="/extension" 
-              className="text-[14px] font-medium text-[#666666] hover:text-black transition-colors"
-            >
-              Extension
-            </a>
-            <a 
-              href="/help" 
-              className="text-[14px] font-medium text-[#666666] hover:text-black transition-colors"
-            >
-              Help
-            </a>
-            <a 
-              href="/blog" 
-              className="text-[14px] font-medium text-[#666666] hover:text-black transition-colors"
-            >
-              Blog
-            </a>
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`text-[14px] font-medium transition-colors ${
+                    isActive 
+                      ? "bg-[#f5f5f5] px-4 py-2 rounded-full text-black" 
+                      : "text-[#666666] hover:text-black"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
 
           {/* Center: Logo */}
           <div className="flex justify-center flex-shrink-0">
-            <a href="/" className="inline-block">
+            <Link href="/" className="inline-block">
               <Image 
                 src="https://framerusercontent.com/images/hkZ7o9s2iJ5UbKZGZTPxMKTSQ.svg" 
                 alt="Marqly Logo" 
@@ -51,7 +48,7 @@ const Navigation = () => {
                 height={32}
                 priority
               />
-            </a>
+            </Link>
           </div>
 
           {/* Right: Action Buttons */}
@@ -64,12 +61,12 @@ const Navigation = () => {
             >
               Install Extension
             </a>
-            <a 
-              href="https://app.marqly.com"
+            <Link 
+              href="/signin"
               className="text-[14px] font-semibold text-white bg-[#2997ff] px-6 py-[10px] rounded-full hover:shadow-lg hover:shadow-[rgba(41,151,255,0.3)] transition-all"
             >
               Sign in
-            </a>
+            </Link>
           </div>
         </nav>
       </div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 const Footer = () => {
   return (
@@ -12,11 +13,13 @@ const Footer = () => {
           <div className="flex flex-col gap-8 max-w-[280px]">
             <div className="flex flex-col gap-4">
               <div className="w-[120px] h-auto">
-                <img 
-                  src="https://framerusercontent.com/images/ZrIeQyF9PKldcjj5pZPDamKvJDg.svg" 
-                  alt="Marqly Logo" 
-                  className="w-full h-auto brightness-0 invert"
-                />
+                <Link href="/">
+                  <img 
+                    src="https://framerusercontent.com/images/ZrIeQyF9PKldcjj5pZPDamKvJDg.svg" 
+                    alt="Marqly Logo" 
+                    className="w-full h-auto brightness-0 invert"
+                  />
+                </Link>
               </div>
               <p className="text-[18px] leading-[1.6] text-white font-normal">
                 Save and organize the web.
@@ -55,14 +58,14 @@ const Footer = () => {
               <h4 className="text-[16px] font-bold tracking-tight text-white">Marqly</h4>
               <ul className="flex flex-col gap-4">
                 <li>
-                  <a href="/#features1" className="text-[14px] text-white/70 hover:text-white transition-colors duration-200">
+                  <Link href="/#features1" className="text-[14px] text-white/70 hover:text-white transition-colors duration-200">
                     Features
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/Pricing" className="text-[14px] text-white/70 hover:text-white transition-colors duration-200">
+                  <Link href="/pricing" className="text-[14px] text-white/70 hover:text-white transition-colors duration-200">
                     Pricing
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <a href="#" className="text-[14px] text-white/70 hover:text-white transition-colors duration-200">
@@ -77,9 +80,9 @@ const Footer = () => {
               <h4 className="text-[16px] font-bold tracking-tight text-white">Download</h4>
               <ul className="flex flex-col gap-4">
                 <li>
-                  <a href="#" className="text-[14px] text-white/70 hover:text-white transition-colors duration-200">
-                    Chrome extension
-                  </a>
+                  <Link href="/extension" className="text-[14px] text-white/70 hover:text-white transition-colors duration-200">
+                    Browser extension
+                  </Link>
                 </li>
                 <li>
                   <a href="#" className="text-[14px] text-white/70 hover:text-white transition-colors duration-200">
@@ -107,10 +110,10 @@ const Footer = () => {
             © 2024 Marqly.com All rights reserved.
           </p>
           <div className="flex items-center gap-6 mt-4 md:mt-0">
-            <a href="/T&C" className="text-[14px] text-[#000000] hover:text-[#38a6f0] transition-colors duration-200 underline underline-offset-4 decoration-black/10">
+            <a href="#" className="text-[14px] text-[#000000] hover:text-[#38a6f0] transition-colors duration-200 underline underline-offset-4 decoration-black/10">
               Terms of Use
             </a>
-            <a href="/privacypolicy" className="text-[14px] text-[#000000] hover:text-[#38a6f0] transition-colors duration-200 underline underline-offset-4 decoration-black/10">
+            <a href="#" className="text-[14px] text-[#000000] hover:text-[#38a6f0] transition-colors duration-200 underline underline-offset-4 decoration-black/10">
               Privacy Policy
             </a>
           </div>

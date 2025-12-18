@@ -1,47 +1,51 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 const Navbar = () => {
+  const pathname = usePathname();
+
   return (
     <header className="relative w-full h-[64px] flex items-center justify-center bg-white z-50">
       <div className="w-full max-w-[1440px] px-10 flex items-center justify-between">
         {/* Navigation Left Items */}
         <nav className="flex items-center gap-[32px]">
-          <a 
+          <Link 
             href="/" 
-            className="text-[14px] font-medium text-[#666666] hover:text-[#000000] transition-colors"
+            className={`text-[14px] font-medium transition-colors ${pathname === '/' ? 'text-black' : 'text-[#666666] hover:text-[#000000]'}`}
           >
             Home
-          </a>
-          <a 
-            href="/Pricing" 
-            className="text-[14px] font-medium text-[#666666] hover:text-[#000000] transition-colors"
+          </Link>
+          <Link 
+            href="/pricing" 
+            className={`text-[14px] font-medium transition-colors ${pathname === '/pricing' ? 'text-black' : 'text-[#666666] hover:text-[#000000]'}`}
           >
             Pricing
-          </a>
-          <a 
-            href="/Extension" 
-            className="text-[14px] font-medium px-4 py-2 bg-[#F2F2F2] rounded-full text-[#000000] transition-colors"
+          </Link>
+          <Link 
+            href="/extension" 
+            className={`text-[14px] font-medium px-4 py-2 rounded-full transition-colors ${pathname === '/extension' ? 'bg-[#F2F2F2] text-black' : 'text-[#666666] hover:text-[#000000]'}`}
           >
             Extension
-          </a>
+          </Link>
           <a 
             href="#" 
             className="text-[14px] font-medium text-[#666666] hover:text-[#000000] transition-colors"
           >
             Help
           </a>
-          <a 
+          <Link 
             href="/blog" 
-            className="text-[14px] font-medium text-[#666666] hover:text-[#000000] transition-colors"
+            className={`text-[14px] font-medium transition-colors ${pathname === '/blog' ? 'text-black' : 'text-[#666666] hover:text-[#000000]'}`}
           >
             Blog
-          </a>
+          </Link>
         </nav>
 
         {/* Centered Logo */}
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-          <a href="/" className="block">
+          <Link href="/" className="block">
             <Image 
               src="https://framerusercontent.com/images/hkZ7o9s2iJ5UbKZGZTPxMKTSQ.svg" 
               alt="Marqly Logo" 
@@ -49,23 +53,25 @@ const Navbar = () => {
               height={32}
               priority
             />
-          </a>
+          </Link>
         </div>
 
         {/* Navigation Right Items (CTAs) */}
         <div className="flex items-center gap-[12px]">
           <a 
             href="https://chromewebstore.google.com/detail/marqly-all-in-one-bookmar/kcadneobjofkppmekgadodnaojoehemc" 
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-[14px] font-semibold text-[#000000] border border-[#e5e5e5] px-[24px] py-[10px] rounded-full hover:bg-[#f7f7f7] transition-all"
           >
             Install Extension
           </a>
-          <a 
-            href="https://app.marqly.com" 
+          <Link 
+            href="/signin" 
             className="text-[14px] font-semibold text-white bg-[#38A6F0] px-[24px] py-[10px] rounded-full hover:brightness-110 transition-all"
           >
             Sign in
-          </a>
+          </Link>
         </div>
       </div>
     </header>
