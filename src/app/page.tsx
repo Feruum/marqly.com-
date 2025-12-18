@@ -2,7 +2,6 @@
 
 import Navigation from "@/components/sections/navigation";
 import HeroSection from "@/components/sections/hero";
-import FeaturesIntro from "@/components/sections/features-intro";
 import FeaturesGrid from "@/components/sections/features-grid";
 import MobileExperience from "@/components/sections/mobile-experience";
 import Testimonials from "@/components/sections/testimonials";
@@ -14,7 +13,6 @@ export default function Home() {
     <div className="min-h-screen bg-white">
       <Navigation />
       <HeroSection />
-      <FeaturesIntro />
       <FeaturesGrid />
       <MobileExperience />
       <Testimonials />
