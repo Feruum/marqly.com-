@@ -5,194 +5,243 @@ import { motion } from 'framer-motion';
 
 const HeroSection = () => {
   return (
-    <section className="relative w-full bg-white pt-20 pb-0 overflow-hidden">
-      <div className="mx-auto max-w-[1200px] px-6">
-        
-        {/* Decorative Elements */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          {/* Top left blue blob */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 0.6, scale: 1 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="absolute left-[-100px] top-[60px] w-[200px] h-[200px] bg-[#E8F4FC] rounded-full blur-[60px]"
-          />
-          {/* Top right pink blob */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 0.5, scale: 1 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="absolute right-[-50px] top-[100px] w-[180px] h-[180px] bg-[#FCE8F4] rounded-full blur-[50px]"
-          />
-          
-          {/* Floating decorative icons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="absolute left-[5%] top-[15%] w-[60px] h-[60px]"
-          >
-            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="30" cy="30" r="28" fill="#E3F2FD" stroke="#90CAF9" strokeWidth="2"/>
-              <path d="M25 35L30 25L35 35H25Z" fill="#42A5F5"/>
-            </svg>
-          </motion.div>
-          
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="absolute right-[8%] top-[20%] w-[50px] h-[50px]"
-          >
-            <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="5" y="5" width="40" height="40" rx="10" fill="#FFF3E0" stroke="#FFB74D" strokeWidth="2"/>
-              <circle cx="25" cy="25" r="8" fill="#FF9800"/>
-            </svg>
-          </motion.div>
+    <section className="relative min-h-screen w-full bg-white overflow-hidden">
+      {/* Background grid pattern */}
+      <div 
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: `
+            linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px)
+          `,
+          backgroundSize: '60px 60px'
+        }}
+      />
 
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.7 }}
-            className="absolute left-[12%] bottom-[40%] w-[45px] h-[45px]"
-          >
-            <svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="22.5" cy="22.5" r="20" fill="#F3E5F5" stroke="#CE93D8" strokeWidth="2"/>
-              <rect x="15" y="15" width="15" height="15" rx="3" fill="#AB47BC"/>
-            </svg>
-          </motion.div>
+      {/* Decorative elements */}
+      {/* Top left - blue circle */}
+      <motion.div
+        className="absolute left-[8%] top-[18%] w-12 h-12"
+        initial={{ opacity: 0, scale: 0.5 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.6, delay: 0.3 }}
+      >
+        <motion.div
+          animate={{ y: [0, -8, 0], rotate: [0, 5, 0] }}
+          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="20" fill="#DBEAFE" stroke="#93C5FD" strokeWidth="1"/>
+            <path d="M20 28L24 20L28 28H20Z" fill="#3B82F6"/>
+          </svg>
+        </motion.div>
+      </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="absolute right-[10%] bottom-[35%] w-[55px] h-[55px]"
-          >
-            <svg viewBox="0 0 55 55" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="5" y="5" width="45" height="45" rx="12" fill="#E8F5E9" stroke="#81C784" strokeWidth="2"/>
-              <path d="M20 27.5L25 32.5L35 22.5" stroke="#4CAF50" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </motion.div>
-        </div>
+      {/* Top right - orange/yellow shape */}
+      <motion.div
+        className="absolute right-[10%] top-[15%] w-10 h-10"
+        initial={{ opacity: 0, scale: 0.5 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.6, delay: 0.4 }}
+      >
+        <motion.div
+          animate={{ y: [0, 6, 0], rotate: [0, -5, 0] }}
+          transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+        >
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect x="4" y="4" width="32" height="32" rx="8" fill="#FEF3C7" stroke="#FCD34D" strokeWidth="1"/>
+            <circle cx="20" cy="20" r="6" fill="#F59E0B"/>
+          </svg>
+        </motion.div>
+      </motion.div>
 
-        {/* Content */}
-        <div className="relative flex flex-col items-center text-center z-10">
-          
-          {/* Badge */}
-          <motion.div 
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 border border-[#E0E0E0] rounded-full mb-8"
-          >
-            <span className="text-[14px] text-[#666]">Introducing Marqly 3.0</span>
-          </motion.div>
+      {/* Left side - purple circle */}
+      <motion.div
+        className="absolute left-[5%] top-[45%] w-11 h-11"
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.6, delay: 0.5 }}
+      >
+        <motion.div
+          animate={{ x: [0, 5, 0], y: [0, -4, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <svg viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="18" fill="#F3E8FF" stroke="#D8B4FE" strokeWidth="1"/>
+            <rect x="14" y="14" width="16" height="16" rx="3" fill="#A855F7"/>
+          </svg>
+        </motion.div>
+      </motion.div>
 
-          {/* Main Title */}
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="text-[48px] md:text-[64px] font-bold leading-[1.1] tracking-[-0.02em] text-[#1a1a1a] max-w-[700px] mb-4"
-          >
+      {/* Right side - green check */}
+      <motion.div
+        className="absolute right-[6%] top-[50%] w-10 h-10"
+        initial={{ opacity: 0, x: 20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.6, delay: 0.6 }}
+      >
+        <motion.div
+          animate={{ rotate: [0, 8, 0], scale: [1, 1.05, 1] }}
+          transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
+        >
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect x="4" y="4" width="32" height="32" rx="8" fill="#DCFCE7" stroke="#86EFAC" strokeWidth="1"/>
+            <path d="M14 20L18 24L26 16" stroke="#22C55E" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </motion.div>
+      </motion.div>
+
+      {/* Main content */}
+      <div className="relative z-10 flex flex-col items-center justify-start pt-32 md:pt-40 px-6">
+        {/* Badge */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
+          <span className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-full bg-white text-sm text-gray-600 font-medium shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            Introducing Marqly 3.0
+          </span>
+        </motion.div>
+
+        {/* Title */}
+        <motion.h1 
+          className="mt-8 text-center"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          <span className="block text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[1.1] tracking-[-0.02em] text-gray-900">
             Bookmark manager,
-            <br />
-            <motion.span 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
-              className="text-[#38A6F0] italic font-serif"
-              style={{ fontFamily: "'Georgia', serif" }}
-            >
-              revolutionized.
-            </motion.span>
-          </motion.h1>
-
-          {/* Subtitle */}
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.6 }}
-            className="text-[18px] leading-[1.6] text-[#666] max-w-[500px] mb-8"
+          </span>
+          <motion.span 
+            className="block text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.1] tracking-[-0.01em] text-[#38A6F0]"
+            style={{ 
+              fontFamily: "Georgia, 'Times New Roman', serif",
+              fontStyle: 'italic',
+              fontWeight: 400
+            }}
+            initial={{ opacity: 0, x: -15 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.4 }}
           >
-            Easy-to-use, Marqly lets you save, customize, and manage all your bookmarks and texts online like a breeze.
-          </motion.p>
+            revolutionized.
+          </motion.span>
+        </motion.h1>
 
-          {/* CTA Button */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.6 }}
-            className="flex flex-col items-center gap-3"
+        {/* Subtitle */}
+        <motion.p 
+          className="mt-6 text-center text-lg md:text-xl text-gray-500 max-w-lg leading-relaxed"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+        >
+          Easy-to-use, Marqly lets you save, customize, and manage all your bookmarks and texts online like a breeze.
+        </motion.p>
+
+        {/* CTA */}
+        <motion.div 
+          className="mt-8 flex flex-col items-center gap-3"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.6 }}
+        >
+          <motion.a 
+            href="https://chromewebstore.google.com/detail/marqly-all-in-one-bookmar/kcadneobjofkppmekgadodnaojoehemc"
+            className="group inline-flex items-center justify-center gap-2 bg-[#38A6F0] text-white text-base font-semibold py-3.5 px-8 rounded-full shadow-lg shadow-blue-400/25 hover:shadow-xl hover:shadow-blue-400/35 hover:bg-[#2d95db] transition-all duration-300"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.98 }}
           >
-            <a 
-              href="https://chromewebstore.google.com/detail/marqly-all-in-one-bookmar/kcadneobjofkppmekgadodnaojoehemc"
-              className="inline-flex items-center justify-center gap-2 bg-[#38A6F0] hover:bg-[#2d95db] text-white text-[16px] font-semibold py-[14px] px-[28px] rounded-full transition-all duration-200 shadow-lg shadow-blue-500/20"
-            >
-              Get Started for Free
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M6 12L10 8L6 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </a>
-            <span className="text-[13px] text-[#999]">No card required</span>
+            Get Started for Free
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="transition-transform group-hover:translate-x-0.5">
+              <path d="M6 12L10 8L6 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </motion.a>
+          <motion.span 
+            className="text-sm text-gray-400"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.8 }}
+          >
+            No card required
+          </motion.span>
+        </motion.div>
+
+        {/* Screenshot */}
+        <motion.div 
+          className="relative mt-16 w-full max-w-5xl px-4"
+          initial={{ opacity: 0, y: 60 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
+        >
+          {/* Shadow */}
+          <motion.div 
+            className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-[85%] h-12 bg-black/8 rounded-[50%] blur-2xl"
+            initial={{ opacity: 0, scale: 0.7 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 1.1, duration: 0.6 }}
+          />
+          
+          {/* Main screenshot container */}
+          <motion.div 
+            className="relative rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-2xl"
+            style={{
+              boxShadow: '0 25px 100px -12px rgba(0, 0, 0, 0.12), 0 10px 40px -10px rgba(0, 0, 0, 0.08)'
+            }}
+            initial={{ rotateX: 8 }}
+            animate={{ rotateX: 0 }}
+            transition={{ duration: 1, delay: 0.8 }}
+          >
+            <img 
+              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/bv4GiSyLCNdDgxNJAQ10wDg9rGs-4.png" 
+              alt="Marqly App Interface"
+              className="w-full h-auto"
+              loading="eager"
+            />
           </motion.div>
 
-          {/* App Screenshot */}
+          {/* Floating card - right */}
           <motion.div 
-            initial={{ opacity: 0, y: 60 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 1, ease: "easeOut" }}
-            className="relative mt-12 w-full max-w-[1100px]"
+            className="absolute top-[10%] right-[-10px] md:right-[2%] hidden sm:block"
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 1.2 }}
           >
-            <div className="relative rounded-[16px] overflow-hidden shadow-[0_20px_80px_rgba(0,0,0,0.12)] border border-[#E5E5E5]">
-              <img 
-                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/bv4GiSyLCNdDgxNJAQ10wDg9rGs-4.png" 
-                alt="Marqly App Interface" 
-                className="w-full h-auto"
-              />
-            </div>
-
-            {/* Floating card - Install Extension */}
-            <motion.div
-              initial={{ opacity: 0, x: 30, y: 20 }}
-              animate={{ opacity: 1, x: 0, y: 0 }}
-              transition={{ delay: 1.2, duration: 0.8 }}
-              className="absolute top-[10%] right-[-20px] bg-white rounded-xl shadow-lg border border-[#E5E5E5] p-3 flex items-center gap-2"
+            <motion.div 
+              className="bg-white rounded-xl shadow-lg border border-gray-100 p-3 flex items-center gap-3"
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
             >
-              <div className="w-8 h-8 bg-[#38A6F0] rounded-lg flex items-center justify-center">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <div className="w-9 h-9 bg-gradient-to-br from-[#38A6F0] to-[#2d8fd6] rounded-lg flex items-center justify-center">
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
                   <path d="M8 2V14M2 8H14" stroke="white" strokeWidth="2" strokeLinecap="round"/>
                 </svg>
               </div>
-              <span className="text-[13px] font-medium text-[#333] pr-2">Install extension</span>
+              <span className="text-sm font-medium text-gray-700 pr-2">Install extension</span>
             </motion.div>
+          </motion.div>
 
-            {/* Floating decorative blob */}
+          {/* Small floating element - bottom left */}
+          <motion.div
+            className="absolute bottom-[12%] left-[-15px] md:left-[3%] hidden sm:block"
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 1.4, duration: 0.4, type: "spring" }}
+          >
             <motion.div
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 1.4, duration: 0.6, type: "spring" }}
-              className="absolute bottom-[20%] left-[-30px] w-[80px] h-[80px]"
+              className="w-14 h-14"
+              animate={{ rotate: [0, 5, 0], scale: [1, 1.05, 1] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             >
-              <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="40" cy="40" r="35" fill="#E3F2FD"/>
-                <circle cx="40" cy="40" r="20" fill="#38A6F0" fillOpacity="0.3"/>
-              </svg>
-            </motion.div>
-
-            {/* Decorative small elements */}
-            <motion.div
-              initial={{ opacity: 0, rotate: -20 }}
-              animate={{ opacity: 1, rotate: 0 }}
-              transition={{ delay: 1.3, duration: 0.6 }}
-              className="absolute bottom-[10%] right-[5%] w-[40px] h-[40px]"
-            >
-              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="5" y="5" width="30" height="30" rx="8" fill="#FCE4EC" stroke="#F48FB1" strokeWidth="2"/>
+              <svg viewBox="0 0 56 56" fill="none">
+                <circle cx="28" cy="28" r="24" fill="#DBEAFE"/>
+                <circle cx="28" cy="28" r="12" fill="#38A6F0" fillOpacity="0.3"/>
+                <circle cx="28" cy="28" r="6" fill="#38A6F0" fillOpacity="0.6"/>
               </svg>
             </motion.div>
           </motion.div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
