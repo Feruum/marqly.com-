@@ -201,27 +201,6 @@ const HeroSection = () => {
             />
           </motion.div>
 
-          {/* Floating card - right */}
-          <motion.div 
-            className="absolute top-[10%] right-[-10px] md:right-[2%] hidden sm:block"
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 1.2 }}
-          >
-            <motion.div 
-              className="bg-white rounded-xl shadow-lg border border-gray-100 p-3 flex items-center gap-3"
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <div className="w-9 h-9 bg-gradient-to-br from-[#38A6F0] to-[#2d8fd6] rounded-lg flex items-center justify-center">
-                <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
-                  <path d="M8 2V14M2 8H14" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-                </svg>
-              </div>
-              <span className="text-sm font-medium text-gray-700 pr-2">Install extension</span>
-            </motion.div>
-          </motion.div>
-
           {/* Small floating element - bottom left */}
           <motion.div
             className="absolute bottom-[12%] left-[-15px] md:left-[3%] hidden sm:block"
