@@ -10,7 +10,7 @@ const BrowserSupport: React.FC = () => {
 
         {/* Background sky (single image covers) */}
         <Image
-            src="https://framerusercontent.com/images/CRYdEsbP8f95pFTmjg4v89xo09M.png"
+          src="https://framerusercontent.com/images/CRYdEsbP8f95pFTmjg4v89xo09M.png"
           alt="sky"
           fill
           priority
@@ -30,29 +30,7 @@ const BrowserSupport: React.FC = () => {
           </div>
         </div>
 
-        <div className="absolute top-[6%] right-[-6%] w-[300px] pointer-events-none">
-          <div className="relative w-full h-[180px]">
-            <Image
-              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/I4LDmoZObWqBB8SyJOdCdiThQ-12.png"
-              alt=""
-              fill
-              className="object-contain animate-[float_6s_ease-in-out_infinite]"
-              style={{ animationDelay: '0.8s' }}
-            />
-          </div>
-        </div>
-
-        <div className="absolute bottom-[-8%] right-[10%] w-[260px] pointer-events-none">
-          <div className="relative w-full h-[160px]">
-            <Image
-              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/CRYdEsbP8f95pFTmjg4v89xo09M-13.png"
-              alt=""
-              fill
-              className="object-contain animate-[float_6s_ease-in-out_infinite]"
-              style={{ animationDelay: '1.4s' }}
-            />
-          </div>
-        </div>
+        
 
         {/* Content */}
         <div className="relative z-30 flex flex-col items-center text-center px-6 py-20 md:py-28">
