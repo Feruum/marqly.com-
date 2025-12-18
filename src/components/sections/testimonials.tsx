@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import { motion } from 'framer-motion';
 
 const testimonials = [
   {
@@ -20,9 +21,12 @@ const testimonials = [
 ];
 
 const Testimonials = () => {
+  // Triple the testimonials for a seamless infinite loop
+  const duplicatedTestimonials = [...testimonials, ...testimonials, ...testimonials];
+
   return (
-    <section className="bg-[#f1fbf4] py-[120px] px-6">
-      <div className="max-w-[1200px] mx-auto rounded-[48px] overflow-hidden">
+    <section className="bg-[#f1fbf4] py-[120px] px-6 overflow-hidden">
+      <div className="max-w-[1200px] mx-auto">
         <div className="flex flex-col items-center text-center">
           <h2 className="text-[56px] font-bold text-black mb-4 leading-[1.2] tracking-[-0.01em]">
             Loved by people.
@@ -38,31 +42,44 @@ const Testimonials = () => {
             Sign up now -&gt;
           </a>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-[1100px]">
-            {testimonials.map((testimonial, index) => (
-              <div
-                key={index}
-                className="bg-white p-6 rounded-[24px] flex items-center gap-4 text-left shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-[rgba(0,0,0,0.08)]"
-              >
-                <div className="flex-shrink-0 w-12 h-12 relative overflow-hidden rounded-full bg-[#f1fbf4]">
-                  <Image
-                    src={testimonial.avatar}
-                    alt={testimonial.name}
-                    width={48}
-                    height={48}
-                    className="object-cover"
-                  />
+          <div className="w-screen relative left-[50%] right-[50%] ml-[-50vw] mr-[-50vw] overflow-hidden">
+            <motion.div 
+              className="flex gap-6 py-4"
+              animate={{
+                x: ["-33.33%", "0%"]
+              }}
+              transition={{
+                duration: 20,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              style={{ width: "fit-content" }}
+            >
+              {duplicatedTestimonials.map((testimonial, index) => (
+                <div
+                  key={index}
+                  className="w-[350px] flex-shrink-0 bg-white p-6 rounded-[24px] flex items-center gap-4 text-left shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-[rgba(0,0,0,0.08)]"
+                >
+                  <div className="flex-shrink-0 w-12 h-12 relative overflow-hidden rounded-full bg-[#f1fbf4]">
+                    <Image
+                      src={testimonial.avatar}
+                      alt={testimonial.name}
+                      width={48}
+                      height={48}
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-col">
+                    <p className="text-[14px] text-[#666666] leading-[1.5] line-clamp-2 italic">
+                      {testimonial.text}
+                    </p>
+                    <span className="text-[14px] font-bold text-black mt-1">
+                      {testimonial.name}
+                    </span>
+                  </div>
                 </div>
-                <div className="flex flex-col">
-                  <p className="text-[14px] text-[#666666] leading-[1.5] line-clamp-2 italic">
-                    {testimonial.text}
-                  </p>
-                  <span className="text-[14px] font-bold text-black mt-1">
-                    {testimonial.name}
-                  </span>
-                </div>
-              </div>
-            ))}
+              ))}
+            </motion.div>
           </div>
         </div>
       </div>
