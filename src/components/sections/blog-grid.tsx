@@ -46,25 +46,25 @@ const BLOG_POSTS = [
 
 const BlogGrid = () => {
   return (
-    <section className="bg-white py-[120px] px-5 sm:px-10 lg:px-20">
-      <div className="container mx-auto max-w-[1240px]">
+    <section className="bg-white py-[80px] px-5 sm:px-10 lg:px-20">
+      <div className="container mx-auto max-w-[900px]">
         {/* Section Heading */}
-        <div className="mb-14">
-          <h1 className="text-[64px] font-[800] leading-[1.1] tracking-[-0.02em] text-black">
+        <div className="mb-12">
+          <h1 className="text-[48px] font-[800] leading-[1.1] tracking-[-0.02em] text-black">
             Blog
           </h1>
         </div>
 
-        {/* Blog Posts Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+        {/* Blog Posts List */}
+        <div className="flex flex-col gap-8">
           {BLOG_POSTS.map((post) => (
             <a
               key={post.id}
               href={post.link}
-              className="group flex flex-col h-full cursor-pointer transition-all duration-200"
+              className="group flex items-start gap-6 cursor-pointer transition-all duration-200"
             >
-              {/* Thumbnail Container */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[24px] mb-6 border border-[#EEEEEE]">
+              {/* Thumbnail */}
+              <div className="relative w-[180px] h-[120px] flex-shrink-0 overflow-hidden rounded-[12px] border border-[#EEEEEE]">
                 <Image
                   src={post.image}
                   alt={post.title}
@@ -75,28 +75,28 @@ const BlogGrid = () => {
               </div>
 
               {/* Text Content */}
-              <div className="flex flex-col flex-grow">
+              <div className="flex-1 flex flex-col justify-center min-h-[120px]">
                 {/* Title */}
-                <h6 className="text-[22px] font-[700] leading-[1.4] text-black mb-3 line-clamp-3 transition-colors duration-200 group-hover:text-[#2196F3]">
+                <h6 className="text-[18px] font-[700] leading-[1.4] text-black mb-1 line-clamp-3 transition-colors duration-200 group-hover:text-[#2196F3]">
                   {post.title}
                 </h6>
                 
                 {/* Date */}
-                <span className="text-[14px] leading-[1.6] text-[#666666] mb-6">
+                <span className="text-[14px] leading-[1.6] text-[#9E896A]">
                   {post.date}
                 </span>
+              </div>
 
-                {/* Tags Row */}
-                <div className="flex flex-wrap gap-2 mt-auto">
-                  {post.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="bg-[#F0F0F0] text-[#666666] text-[12px] font-[600] px-3 py-1 rounded-[8px] transition-colors duration-200"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+              {/* Tags */}
+              <div className="flex flex-wrap gap-2 items-center flex-shrink-0">
+                {post.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="bg-[#F5F5F5] text-[#666666] text-[13px] font-[500] px-4 py-2 rounded-[8px] transition-colors duration-200"
+                  >
+                    {tag}
+                  </span>
+                ))}
               </div>
             </a>
           ))}
