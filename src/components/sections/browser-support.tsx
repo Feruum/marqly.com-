@@ -9,26 +9,15 @@ const BrowserSupport: React.FC = () => {
         <div className="absolute left-1/2 -translate-x-1/2 -top-6 w-[140px] h-[40px] bg-white rounded-b-full z-20 shadow-sm" />
 
         {/* Background sky (single image covers) */}
-        <Image
-          src="https://framerusercontent.com/images/CRYdEsbP8f95pFTmjg4v89xo09M.png"
-          alt="sky"
-          fill
-          priority
-          className="object-cover opacity-95"
-        />
+          <Image
+            src="https://framerusercontent.com/images/CRYdEsbP8f95pFTmjg4v89xo09M.png"
+            alt="sky"
+            fill
+            priority
+            className="object-cover opacity-95"
+          />
 
-        {/* Floating clouds (partially outside) */}
-        <div className="absolute top-[20%] left-[-6%] w-[420px] pointer-events-none">
-          <div className="relative w-full h-[220px]">
-            <Image
-              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/I4LDmoZObWqBB8SyJOdCdiThQ-12.png"
-              alt=""
-              fill
-              className="object-contain animate-[float_6s_ease-in-out_infinite]"
-              style={{ animationDelay: '0s' }}
-            />
-          </div>
-        </div>
+        
 
         
 
