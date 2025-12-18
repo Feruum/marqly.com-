@@ -7,22 +7,25 @@ const testimonials = [
     name: "Adrian",
     text: "Fantastic way to organize bookmarks. Highly recommended!",
     avatar: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/HdxMAOjEJY0eVOjFiSGiXFoi5vA-8.png",
+    bgColor: "#e8f5ff"
   },
   {
     name: "Chenten",
     text: "Great bookmarking tool with a user friendly interface , Absolutely a great way to save your bookmarks",
     avatar: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/QN0uDRAZHZ9OUKufDBNiN6DlP4w-9.png",
+    bgColor: "#e1f6e6"
   },
   {
     name: "Tina",
     text: "I love the simplicity of Marqly. It allows me to manage all of my bookmarks in a single place.",
     avatar: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/Rc5TvNDrbvc1LvIuCtrkhLh4uoQ-10.png",
+    bgColor: "#ffe4e9"
   },
 ];
 
 const Testimonials = () => {
-  // Triple the testimonials for a seamless infinite loop
-  const duplicatedTestimonials = [...testimonials, ...testimonials, ...testimonials];
+  // Multiply testimonials to ensure we have enough content to fill any screen and loop seamlessly
+  const duplicatedTestimonials = [...testimonials, ...testimonials, ...testimonials, ...testimonials, ...testimonials, ...testimonials];
 
   return (
     <section className="bg-[#f1fbf4] py-[120px] px-6 overflow-hidden">
@@ -31,25 +34,25 @@ const Testimonials = () => {
           <h2 className="text-[56px] font-bold text-black mb-4 leading-[1.2] tracking-[-0.01em]">
             Loved by people.
           </h2>
-          <p className="text-[16px] text-[#666666] mb-8 leading-[1.6]">
+          <p className="text-[16px] text-[#666666] mb-12 leading-[1.6]">
             What do people think about our product
           </p>
           
           <a
             href="https://app.marqly.com"
-            className="bg-[#2997ff] text-white text-[16px] font-semibold px-8 py-3 rounded-full hover:opacity-90 transition-opacity mb-16 flex items-center justify-center h-[50px] min-w-[160px]"
+            className="bg-[#2997ff] text-white text-[16px] font-semibold px-8 py-3 rounded-full hover:opacity-90 transition-opacity mb-20 flex items-center justify-center h-[50px] min-w-[160px]"
           >
             Sign up now -&gt;
           </a>
 
           <div className="w-screen relative left-[50%] right-[50%] ml-[-50vw] mr-[-50vw] overflow-hidden">
             <motion.div 
-              className="flex gap-6 py-4"
+              className="flex gap-8 py-4 px-4"
               animate={{
-                x: ["-33.33%", "0%"]
+                x: ["-50%", "0%"]
               }}
               transition={{
-                duration: 20,
+                duration: 30,
                 repeat: Infinity,
                 ease: "linear",
               }}
@@ -58,22 +61,25 @@ const Testimonials = () => {
               {duplicatedTestimonials.map((testimonial, index) => (
                 <div
                   key={index}
-                  className="w-[350px] flex-shrink-0 bg-white p-6 rounded-[24px] flex items-center gap-4 text-left shadow-[0px_4px_20px_rgba(0,0,0,0.05)] border border-[rgba(0,0,0,0.08)]"
+                  className="w-[480px] flex-shrink-0 bg-white p-10 rounded-[40px] flex items-center gap-6 text-left shadow-[0px_10px_40px_rgba(0,0,0,0.04)] border border-[rgba(0,0,0,0.05)]"
                 >
-                  <div className="flex-shrink-0 w-12 h-12 relative overflow-hidden rounded-full bg-[#f1fbf4]">
+                  <div 
+                    className="flex-shrink-0 w-20 h-20 relative overflow-hidden rounded-full flex items-center justify-center"
+                    style={{ backgroundColor: testimonial.bgColor }}
+                  >
                     <Image
                       src={testimonial.avatar}
                       alt={testimonial.name}
-                      width={48}
-                      height={48}
-                      className="object-cover"
+                      width={80}
+                      height={80}
+                      className="object-cover scale-110"
                     />
                   </div>
                   <div className="flex flex-col">
-                    <p className="text-[14px] text-[#666666] leading-[1.5] line-clamp-2 italic">
-                      {testimonial.text}
+                    <p className="text-[18px] text-[#444444] leading-[1.6] line-clamp-3 italic mb-2">
+                      &quot;{testimonial.text}&quot;
                     </p>
-                    <span className="text-[14px] font-bold text-black mt-1">
+                    <span className="text-[18px] font-bold text-black">
                       {testimonial.name}
                     </span>
                   </div>
