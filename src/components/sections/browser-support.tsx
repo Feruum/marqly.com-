@@ -1,116 +1,116 @@
 import React from 'react';
 import Image from 'next/image';
 
-const BrowserSupport = () => {
-  // Assets provided in the prompt
-  // https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/P3wW5LIoCzcNGuEW8AuF4IamFTE-11.png -> Browser Icons Group
-  // https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/I4LDmoZObWqBB8SyJOdCdiThQ-12.png -> Cloud Image 1
-  // https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/CRYdEsbP8f95pFTmjg4v89xo09M-13.png -> Cloud Image 2
+const BrowserSupport: React.FC = () => {
+  return (
+    <section className="w-full max-w-[1440px] mx-auto px-4 md:px-10 py-12">
+      <div className="relative overflow-hidden rounded-[40px] bg-[#89d6ff] min-h-[500px] md:min-h-[600px] flex flex-col items-center justify-center text-center">
+        {/* Top white notch/tab */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[160px] h-[32px] bg-white rounded-b-[24px] z-20" />
 
-return (
-<section className="relative w-full max-w-[1440px] mx-auto px-6 md:px-10 py-[80px] md:py-[120px]">
-<div 
-className="relative overflow-hidden w-full bg-[#8ccdfa] rounded-[48px] flex flex-col items-center justify-center text-center px-6 py-20 min-h-[600px]"
-style={{
-boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.05)'
-}}
->
-{/* Top Notch */}
-<div className="absolute top-0 left-1/2 -translate-x-1/2 w-[120px] h-[30px] bg-white rounded-b-[24px] z-20" />
+        {/* Floating Clouds - Left */}
+        <div className="absolute left-[-40px] top-[35%] w-[320px] md:w-[480px] h-[300px] pointer-events-none z-10">
+          <Image
+            src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/I4LDmoZObWqBB8SyJOdCdiThQ-12.png"
+            alt=""
+            fill
+            className="object-contain opacity-90 animate-float"
+          />
+        </div>
 
-{/* Background Clouds */}
-{/* Left Cloud */}
-<div className="absolute top-[35%] left-[-8%] md:left-[5%] w-[280px] md:w-[400px] h-[240px] opacity-100 pointer-events-none animate-float" style={{ animationDelay: '0s' }}>
-<Image 
-src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/I4LDmoZObWqBB8SyJOdCdiThQ-12.png"
-alt=""
-fill
-className="object-contain"
-/>
-</div>
+        {/* Floating Clouds - Right Cluster */}
+        <div className="absolute right-[-40px] top-[10%] w-[300px] md:w-[450px] h-[350px] pointer-events-none z-10">
+          {/* Top small right */}
+          <div className="absolute top-0 right-[40px] w-[150px] md:w-[220px] h-[120px]">
+             <Image
+              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/I4LDmoZObWqBB8SyJOdCdiThQ-12.png"
+              alt=""
+              fill
+              className="object-contain opacity-70 animate-float-slow"
+            />
+          </div>
+          {/* Middle medium right */}
+          <div className="absolute top-[30%] right-[-20px] w-[220px] md:w-[320px] h-[180px]">
+             <Image
+              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/I4LDmoZObWqBB8SyJOdCdiThQ-12.png"
+              alt=""
+              fill
+              className="object-contain opacity-100 animate-float"
+            />
+          </div>
+          {/* Bottom small right */}
+          <div className="absolute top-[65%] right-[20px] w-[180px] md:w-[280px] h-[150px]">
+             <Image
+              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/I4LDmoZObWqBB8SyJOdCdiThQ-12.png"
+              alt=""
+              fill
+              className="object-contain opacity-80 animate-float-fast"
+            />
+          </div>
+        </div>
 
-{/* Right Cloud Cluster */}
-<div className="absolute top-[5%] right-[-10%] md:right-[-2%] w-[250px] md:w-[320px] h-[200px] opacity-100 pointer-events-none animate-float" style={{ animationDelay: '1s' }}>
-<Image 
-src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/I4LDmoZObWqBB8SyJOdCdiThQ-12.png"
-alt=""
-fill
-className="object-contain"
-/>
-</div>
-<div className="absolute top-[30%] right-[10%] md:right-[15%] w-[180px] md:w-[250px] h-[150px] opacity-100 pointer-events-none animate-float" style={{ animationDelay: '1.5s' }}>
-<Image 
-src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/CRYdEsbP8f95pFTmjg4v89xo09M-13.png"
-alt=""
-fill
-className="object-contain"
-/>
-</div>
-<div className="absolute top-[55%] right-[-5%] md:right-[2%] w-[280px] md:w-[380px] h-[220px] opacity-100 pointer-events-none animate-float" style={{ animationDelay: '2s' }}>
-<Image 
-src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/CRYdEsbP8f95pFTmjg4v89xo09M-13.png"
-alt=""
-fill
-className="object-contain"
-/>
-</div>
+        {/* Bottom Cloud */}
+        <div className="absolute right-[25%] bottom-[-20px] w-[200px] md:w-[300px] h-[150px] pointer-events-none z-10">
+          <Image
+            src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/I4LDmoZObWqBB8SyJOdCdiThQ-12.png"
+            alt=""
+            fill
+            className="object-contain opacity-60 animate-float"
+          />
+        </div>
 
-{/* Bottom Right Cloud */}
-<div className="absolute bottom-[5%] right-[15%] md:right-[25%] w-[150px] md:w-[250px] h-[150px] opacity-100 pointer-events-none animate-float" style={{ animationDelay: '0.5s' }}>
-<Image 
-src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/CRYdEsbP8f95pFTmjg4v89xo09M-13.png"
-alt=""
-fill
-className="object-contain"
-/>
-</div>
+        {/* Main Content */}
+        <div className="relative z-30 flex flex-col items-center px-6 max-w-[900px]">
+          {/* Browser Icons */}
+          <div className="mb-8 w-[280px] md:w-[360px] h-[80px] relative">
+            <Image
+              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/P3wW5LIoCzcNGuEW8AuF4IamFTE-11.png"
+              alt="Supported Browsers"
+              fill
+              className="object-contain"
+              priority
+            />
+          </div>
 
-{/* Content Container */}
-<div className="relative z-10 flex flex-col items-center max-w-[750px]">
-{/* Browser Logos */}
-<div className="mb-10 w-[260px] h-[100px] relative">
-<Image 
-src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/526e5f86-85da-4f97-8d7f-1a189719b202-marqly-com/assets/images/P3wW5LIoCzcNGuEW8AuF4IamFTE-11.png"
-alt="Browser Support Logos"
-fill
-className="object-contain"
-priority
-/>
-</div>
+          <h2 className="text-white text-[32px] md:text-[48px] lg:text-[64px] font-bold leading-[1.1] mb-6">
+            Surf the Clouds
+            <br />
+            Marqly on Every Browser
+          </h2>
 
-<h2 className="text-white text-[48px] md:text-[64px] leading-[1.05] mb-6 font-bold tracking-tight">
-Surf the Clouds<br />Marqly on Every Browser
-</h2>
+          <p className="text-white/95 text-base md:text-lg lg:text-xl max-w-[700px] leading-relaxed mb-10">
+            Access Marqly through Chrome, Firefox, Safari, and Edge extensions,
+            enabling you to effortlessly save and organize all your crucial web pages and information.
+          </p>
 
-<p className="text-white/95 text-center text-base md:text-[20px] leading-relaxed mb-12 max-w-[680px]">
-Access Marqly through Chrome, Firefox, Safari, and Edge extensions, 
-enabling you to effortlessly save and organize all your crucial web pages and information.
-</p>
+          <button className="bg-white hover:bg-white/95 text-[#00a3ff] font-bold px-10 py-4 rounded-full shadow-lg transition-all transform hover:scale-105 flex items-center gap-2">
+            <span>Install Extension</span>
+            <span className="text-xl">→</span>
+          </button>
+        </div>
+      </div>
 
-<button 
-className="bg-[#E8F5FF] hover:bg-white px-8 py-4 rounded-full shadow-sm transition-all duration-300 flex items-center gap-2 group"
->
-<span className="text-[#2997ff] font-bold text-lg">Install Extension</span>
-<svg 
-className="w-5 h-5 text-[#2997ff] group-hover:translate-x-1 transition-transform" 
-fill="none" 
-stroke="currentColor" 
-viewBox="0 0 24 24"
->
-<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-</svg>
-</button>
-</div>
-</div>
-
-
-      <style jsx global>{`
+      <style jsx>{`
         @keyframes float {
           0%, 100% { transform: translateY(0); }
           50% { transform: translateY(-15px); }
         }
+        @keyframes float-slow {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-10px); }
+        }
+        @keyframes float-fast {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-20px); }
+        }
         .animate-float {
           animation: float 6s ease-in-out infinite;
+        }
+        .animate-float-slow {
+          animation: float-slow 8s ease-in-out infinite;
+        }
+        .animate-float-fast {
+          animation: float-fast 4s ease-in-out infinite;
         }
       `}</style>
     </section>
